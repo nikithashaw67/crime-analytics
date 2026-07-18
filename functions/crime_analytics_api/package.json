@@ -1,0 +1,18 @@
+{
+  "name": "crime_analytics_api",
+  "version": "1.0.0",
+  "description": "KSP Crime Analytics API Advanced Function",
+  "main": "index.js",
+  "scripts": {
+    "start": "node local-server.js",
+    "serve": "node index.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "body-parser": "^1.20.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}

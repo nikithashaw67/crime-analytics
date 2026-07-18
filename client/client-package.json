@@ -1,0 +1,7 @@
+{
+  "name": "client",
+  "homepage": "index.html",
+  "configuration": {
+    "routing_rules": []
+  }
+}

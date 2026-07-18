@@ -1,0 +1,237 @@
+{
+  "tables": [
+    {
+      "table_name": "State",
+      "columns": [
+        {"name": "ROWID", "type": "bigint", "is_primary": true},
+        {"name": "StateID", "type": "int", "is_unique": true},
+        {"name": "StateName", "type": "varchar", "max_length": 100}
+      ]
+    },
+    {
+      "table_name": "District",
+      "columns": [
+        {"name": "ROWID", "type": "bigint", "is_primary": true},
+        {"name": "DistrictID", "type": "int", "is_unique": true},
+        {"name": "DistrictName", "type": "varchar", "max_length": 100},
+        {"name": "StateID", "type": "int", "foreign_key_table": "State", "foreign_key_column": "StateID"}
+      ]
+    },
+    {
+      "table_name": "UnitType",
+      "columns": [
+        {"name": "ROWID", "type": "bigint", "is_primary": true},
+        {"name": "UnitTypeID", "type": "int", "is_unique": true},
+        {"name": "TypeName", "type": "varchar", "max_length": 50}
+      ]
+    },
+    {
+      "table_name": "Unit",
+      "columns": [
+        {"name": "ROWID", "type": "bigint", "is_primary": true},
+        {"name": "UnitID", "type": "int", "is_unique": true},
+        {"name": "UnitName", "type": "varchar", "max_length": 150},
+        {"name": "DistrictID", "type": "int", "foreign_key_table": "District", "foreign_key_column": "DistrictID"},
+        {"name": "UnitTypeID", "type": "int", "foreign_key_table": "UnitType", "foreign_key_column": "UnitTypeID"}
+      ]
+    },
+    {
+      "table_name": "Rank",
+      "columns": [
+        {"name": "ROWID", "type": "bigint", "is_primary": true},
+        {"name": "RankID", "type": "int", "is_unique": true},
+        {"name": "RankName", "type": "varchar", "max_length": 50}
+      ]
+    },
+    {
+      "table_name": "Designation",
+      "columns": [
+        {"name": "ROWID", "type": "bigint", "is_primary": true},
+        {"name": "DesignationID", "type": "int", "is_unique": true},
+        {"name": "DesignationName", "type": "varchar", "max_length": 100}
+      ]
+    },
+    {
+      "table_name": "Employee",
+      "columns": [
+        {"name": "ROWID", "type": "bigint", "is_primary": true},
+        {"name": "EmployeeID", "type": "int", "is_unique": true},
+        {"name": "EmployeeName", "type": "varchar", "max_length": 150},
+        {"name": "RankID", "type": "int", "foreign_key_table": "Rank", "foreign_key_column": "RankID"},
+        {"name": "DesignationID", "type": "int", "foreign_key_table": "Designation", "foreign_key_column": "DesignationID"},
+        {"name": "UnitID", "type": "int", "foreign_key_table": "Unit", "foreign_key_column": "UnitID"}
+      ]
+    },
+    {
+      "table_name": "CasteMaster",
+      "columns": [
+        {"name": "ROWID", "type": "bigint", "is_primary": true},
+        {"name": "CasteID", "type": "int", "is_unique": true},
+        {"name": "CasteName", "type": "varchar", "max_length": 100}
+      ]
+    },
+    {
+      "table_name": "ReligionMaster",
+      "columns": [
+        {"name": "ROWID", "type": "bigint", "is_primary": true},
+        {"name": "ReligionID", "type": "int", "is_unique": true},
+        {"name": "ReligionName", "type": "varchar", "max_length": 100}
+      ]
+    },
+    {
+      "table_name": "OccupationMaster",
+      "columns": [
+        {"name": "ROWID", "type": "bigint", "is_primary": true},
+        {"name": "OccupationID", "type": "int", "is_unique": true},
+        {"name": "OccupationName", "type": "varchar", "max_length": 100}
+      ]
+    },
+    {
+      "table_name": "CaseStatusMaster",
+      "columns": [
+        {"name": "ROWID", "type": "bigint", "is_primary": true},
+        {"name": "CaseStatusID", "type": "int", "is_unique": true},
+        {"name": "StatusName", "type": "varchar", "max_length": 100}
+      ]
+    },
+    {
+      "table_name": "Court",
+      "columns": [
+        {"name": "ROWID", "type": "bigint", "is_primary": true},
+        {"name": "CourtID", "type": "int", "is_unique": true},
+        {"name": "CourtName", "type": "varchar", "max_length": 150},
+        {"name": "DistrictID", "type": "int", "foreign_key_table": "District", "foreign_key_column": "DistrictID"}
+      ]
+    },
+    {
+      "table_name": "CrimeHead",
+      "columns": [
+        {"name": "ROWID", "type": "bigint", "is_primary": true},
+        {"name": "CrimeHeadID", "type": "int", "is_unique": true},
+        {"name": "CrimeGroupName", "type": "varchar", "max_length": 150},
+        {"name": "Active", "type": "boolean"}
+      ]
+    },
+    {
+      "table_name": "CrimeSubHead",
+      "columns": [
+        {"name": "ROWID", "type": "bigint", "is_primary": true},
+        {"name": "CrimeSubHeadID", "type": "int", "is_unique": true},
+        {"name": "CrimeHeadID", "type": "int", "foreign_key_table": "CrimeHead", "foreign_key_column": "CrimeHeadID"},
+        {"name": "CrimeHeadName", "type": "varchar", "max_length": 150},
+        {"name": "SeqID", "type": "int"}
+      ]
+    },
+    {
+      "table_name": "Act",
+      "columns": [
+        {"name": "ROWID", "type": "bigint", "is_primary": true},
+        {"name": "ActCode", "type": "varchar", "max_length": 50, "is_unique": true},
+        {"name": "ActDescription", "type": "varchar", "max_length": 255},
+        {"name": "ShortName", "type": "varchar", "max_length": 100},
+        {"name": "Active", "type": "boolean"}
+      ]
+    },
+    {
+      "table_name": "Section",
+      "columns": [
+        {"name": "ROWID", "type": "bigint", "is_primary": true},
+        {"name": "SectionCode", "type": "varchar", "max_length": 50, "is_unique": true},
+        {"name": "ActCode", "type": "varchar", "max_length": 50, "foreign_key_table": "Act", "foreign_key_column": "ActCode"},
+        {"name": "SectionDescription", "type": "varchar", "max_length": 255},
+        {"name": "Active", "type": "boolean"}
+      ]
+    },
+    {
+      "table_name": "CaseMaster",
+      "columns": [
+        {"name": "ROWID", "type": "bigint", "is_primary": true},
+        {"name": "CaseMasterID", "type": "int", "is_unique": true},
+        {"name": "CrimeNo", "type": "varchar", "max_length": 50},
+        {"name": "CaseNo", "type": "varchar", "max_length": 50},
+        {"name": "CrimeRegisteredDate", "type": "date"},
+        {"name": "PolicePersonID", "type": "int", "foreign_key_table": "Employee", "foreign_key_column": "EmployeeID"},
+        {"name": "PoliceStationID", "type": "int", "foreign_key_table": "Unit", "foreign_key_column": "UnitID"},
+        {"name": "CaseCategoryID", "type": "int"},
+        {"name": "GravityOffenceID", "type": "int"},
+        {"name": "CrimeMajorHeadID", "type": "int", "foreign_key_table": "CrimeHead", "foreign_key_column": "CrimeHeadID"},
+        {"name": "CrimeMinorHeadID", "type": "int", "foreign_key_table": "CrimeSubHead", "foreign_key_column": "CrimeSubHeadID"},
+        {"name": "CaseStatusID", "type": "int", "foreign_key_table": "CaseStatusMaster", "foreign_key_column": "CaseStatusID"},
+        {"name": "CourtID", "type": "int", "foreign_key_table": "Court", "foreign_key_column": "CourtID"},
+        {"name": "IncidentFromDate", "type": "datetime"},
+        {"name": "IncidentToDate", "type": "datetime"},
+        {"name": "InfoReceivedPSDate", "type": "datetime"},
+        {"name": "latitude", "type": "decimal"},
+        {"name": "longitude", "type": "decimal"},
+        {"name": "BriefFacts", "type": "text"}
+      ]
+    },
+    {
+      "table_name": "ComplainantDetails",
+      "columns": [
+        {"name": "ROWID", "type": "bigint", "is_primary": true},
+        {"name": "ComplainantID", "type": "int", "is_unique": true},
+        {"name": "CaseMasterID", "type": "int", "foreign_key_table": "CaseMaster", "foreign_key_column": "CaseMasterID"},
+        {"name": "ComplainantName", "type": "varchar", "max_length": 150},
+        {"name": "AgeYear", "type": "int"},
+        {"name": "OccupationID", "type": "int", "foreign_key_table": "OccupationMaster", "foreign_key_column": "OccupationID"},
+        {"name": "ReligionID", "type": "int", "foreign_key_table": "ReligionMaster", "foreign_key_column": "ReligionID"},
+        {"name": "CasteID", "type": "int", "foreign_key_table": "CasteMaster", "foreign_key_column": "CasteID"},
+        {"name": "GenderID", "type": "int"}
+      ]
+    },
+    {
+      "table_name": "Victim",
+      "columns": [
+        {"name": "ROWID", "type": "bigint", "is_primary": true},
+        {"name": "VictimMasterID", "type": "int", "is_unique": true},
+        {"name": "CaseMasterID", "type": "int", "foreign_key_table": "CaseMaster", "foreign_key_column": "CaseMasterID"},
+        {"name": "VictimName", "type": "varchar", "max_length": 150},
+        {"name": "AgeYear", "type": "int"},
+        {"name": "GenderID", "type": "int"},
+        {"name": "VictimPolice", "type": "boolean"}
+      ]
+    },
+    {
+      "table_name": "Accused",
+      "columns": [
+        {"name": "ROWID", "type": "bigint", "is_primary": true},
+        {"name": "AccusedMasterID", "type": "int", "is_unique": true},
+        {"name": "CaseMasterID", "type": "int", "foreign_key_table": "CaseMaster", "foreign_key_column": "CaseMasterID"},
+        {"name": "AccusedName", "type": "varchar", "max_length": 150},
+        {"name": "AgeYear", "type": "int"},
+        {"name": "GenderID", "type": "int"},
+        {"name": "PersonID", "type": "varchar", "max_length": 50}
+      ]
+    },
+    {
+      "table_name": "ActSectionAssociation",
+      "columns": [
+        {"name": "ROWID", "type": "bigint", "is_primary": true},
+        {"name": "CaseMasterID", "type": "int", "foreign_key_table": "CaseMaster", "foreign_key_column": "CaseMasterID"},
+        {"name": "ActID", "type": "varchar", "max_length": 50, "foreign_key_table": "Act", "foreign_key_column": "ActCode"},
+        {"name": "SectionID", "type": "varchar", "max_length": 50, "foreign_key_table": "Section", "foreign_key_column": "SectionCode"},
+        {"name": "ActOrderID", "type": "int"},
+        {"name": "SectionOrderID", "type": "int"}
+      ]
+    },
+    {
+      "table_name": "ArrestSurrender",
+      "columns": [
+        {"name": "ROWID", "type": "bigint", "is_primary": true},
+        {"name": "ArrestSurrenderID", "type": "int", "is_unique": true},
+        {"name": "CaseMasterID", "type": "int", "foreign_key_table": "CaseMaster", "foreign_key_column": "CaseMasterID"},
+        {"name": "ArrestSurrenderTypeID", "type": "int"},
+        {"name": "ArrestSurrenderDate", "type": "date"},
+        {"name": "ArrestSurrenderStateId", "type": "int", "foreign_key_table": "State", "foreign_key_column": "StateID"},
+        {"name": "ArrestSurrenderDistrictId", "type": "int", "foreign_key_table": "District", "foreign_key_column": "DistrictID"},
+        {"name": "PoliceStationID", "type": "int", "foreign_key_table": "Unit", "foreign_key_column": "UnitID"},
+        {"name": "IOID", "type": "int", "foreign_key_table": "Employee", "foreign_key_column": "EmployeeID"},
+        {"name": "CourtID", "type": "int", "foreign_key_table": "Court", "foreign_key_column": "CourtID"},
+        {"name": "AccusedMasterID", "type": "int", "foreign_key_table": "Accused", "foreign_key_column": "AccusedMasterID"},
+        {"name": "IsAccused", "type": "boolean"},
+        {"name": "IsComplainantAccused", "type": "boolean"}
+      ]
+    }
+  ]
+}

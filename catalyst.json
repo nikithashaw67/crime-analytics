@@ -1,0 +1,19 @@
+{
+  "project": {
+    "name": "crime-analytics-ksp",
+    "id": "ksp-analytics-9988"
+  },
+  "functions": {
+    "targets": [
+      "crime_analytics_api"
+    ],
+    "crime_analytics_api": {
+      "path": "functions/crime_analytics_api",
+      "runtime": "Node.js 18"
+    }
+  },
+  "client": {
+    "source": "client",
+    "public": "dist"
+  }
+}

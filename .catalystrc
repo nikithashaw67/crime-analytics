@@ -1,0 +1,30 @@
+{
+  "defaults": {
+    "project": 1,
+    "env": 1
+  },
+  "actives": {
+    "project": 1,
+    "env": 1
+  },
+  "projects": [
+    {
+      "idx": 1,
+      "id": "54196000000017026",
+      "name": "KSPINTELLIGENCEHUB",
+      "domain": {
+        "id": "50043761949",
+        "name": "kspintelligencehub-60076196241.development"
+      },
+      "timezone": "Asia/Kolkata",
+      "env": [
+        {
+          "idx": 1,
+          "id": "60076196241",
+          "name": "Development",
+          "type": 3
+        }
+      ]
+    }
+  ]
+}

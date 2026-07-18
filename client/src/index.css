@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom Scrollbar for high-fidelity dark UI */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #080c14;
+}
+::-webkit-scrollbar-thumb {
+  background: #1f2937;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #374151;
+}
+
+/* Custom styles for Leaflet map to integrate beautifully in dark mode */
+.leaflet-container {
+  background: #0b0f19 !important;
+  font-family: 'Inter', sans-serif;
+  border-radius: 0.75rem;
+}
+
+.leaflet-bar {
+  border: 1px solid rgba(55, 65, 81, 0.4) !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+}
+
+.leaflet-bar a {
+  background-color: #111827 !important;
+  color: #d1d5db !important;
+  border-bottom: 1px solid rgba(55, 65, 81, 0.4) !important;
+}
+
+.leaflet-bar a:hover {
+  background-color: #1f2937 !important;
+  color: #ffffff !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background: rgba(17, 24, 39, 0.95) !important;
+  color: #f3f4f6 !important;
+  border: 1px solid rgba(55, 65, 81, 0.5) !important;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3) !important;
+  backdrop-filter: blur(12px);
+  border-radius: 0.5rem !important;
+}
+
+.leaflet-popup-tip {
+  background: rgba(17, 24, 39, 0.95) !important;
+  border: 1px solid rgba(55, 65, 81, 0.5) !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(8, 12, 20, 0.8) !important;
+  color: #4b5563 !important;
+  font-size: 11px !important;
+}
+
+/* Glassmorphism utility card styling */
+.glass-panel {
+  background: rgba(17, 24, 39, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(55, 65, 81, 0.3);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.glass-panel-glow {
+  background: rgba(17, 24, 39, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.15);
+}
+
+/* Fix blinding white background on select options in Chrome/Windows */
+select option {
+  background-color: #0f1524 !important;
+  color: #ffffff !important;
+}
+
+/* Styling for Visual AI Linkage & Flowcharts */
+.flowchart-node {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+.flowchart-node:hover {
+  transform: scale(1.03);
+  filter: brightness(1.2);
+}
+.venn-circle {
+  mix-blend-mode: screen;
+  transition: all 0.3s ease;
+}
+.venn-circle:hover {
+  fill-opacity: 0.25;
+}
+.animate-dash {
+  stroke-dasharray: 5;
+  animation: dash 1s linear infinite;
+}
+@keyframes dash {
+  to {
+    stroke-dashoffset: -10;
+  }
+}
